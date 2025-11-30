@@ -1,0 +1,162 @@
+<div class="p-6 max-w-4xl mx-auto bg-white rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">✏️ Modifier le Forfait Mobile</h2>
+  
+    <form *ngIf="forfait" (ngSubmit)="onSubmit()" class="space-y-6">
+      <!-- Section Informations de base -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Nom -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Nom du forfait</label>
+          <input type="text" [(ngModel)]="forfait.name" name="name" required
+                 class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+        </div>
+  
+
+      <!-- Opérateur name -->
+          <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">nom de l'Opérateur</label>
+                  <input type="text" [(ngModel)]="forfait.operateurName" name="operateurName" required
+                         class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+        
+  
+        <!-- Prix de base -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Prix de base (€)</label>
+          <input type="number" [(ngModel)]="forfait.basePrice" name="basePrice" required min="0" step="0.01"
+                 class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+        </div>
+  
+        <!-- Promotion -->
+        <div class="flex items-center space-x-4">
+          <div class="flex items-center">
+            <input type="checkbox" [(ngModel)]="forfait.isWithPromotion" name="isWithPromotion" id="promotion"
+                   class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+            <label for="promotion" class="ml-2 block text-sm text-gray-700">Avec promotion</label>
+          </div>
+          
+          <div *ngIf="forfait.isWithPromotion" class="flex-1">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Prix promotionnel (€)</label>
+            <input type="number" [(ngModel)]="forfait.offerPrice" name="offerPrice" min="0" step="0.01"
+                   class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+      </div>
+  
+      <!-- Section Internet -->
+      <div class="border-t pt-6">
+        <h3 class="text-lg font-medium text-gray-800 mb-4">🌐 Internet</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Quantité Internet -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Quantité Internet</label>
+            <input type="number" [(ngModel)]="forfait.internet" name="internet" required min="0"
+                   class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+          </div>
+  
+          <!-- Type de débit -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Type de débit</label>
+            <select [(ngModel)]="forfait.typeDebit" name="typeDebit" required
+                    class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+              <option *ngFor="let type of typeDebitValues" [value]="type">{{ type }}</option>
+            </select>
+          </div>
+  
+          <!-- 5G -->
+          <div class="flex items-center">
+            <input type="checkbox" [(ngModel)]="forfait.is5G" name="is5G" id="is5G"
+                   class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+            <label for="is5G" class="ml-2 block text-sm text-gray-700">5G disponible</label>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Section Communications -->
+      <div class="border-t pt-6">
+        <h3 class="text-lg font-medium text-gray-800 mb-4">📞 Communications</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Appels -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Appels</label>
+            <div class="flex items-center space-x-2">
+              <input type="checkbox" [(ngModel)]="forfait.isUnlimitedCalls" name="isUnlimitedCalls" id="unlimitedCalls"
+                     class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+              <label for="unlimitedCalls" class="text-sm text-gray-700">Illimité</label>
+            </div>
+            <input *ngIf="!forfait.isUnlimitedCalls" type="number" [(ngModel)]="forfait.callLimit" name="callLimit" min="0"
+                   class="w-full mt-2 px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Minutes">
+          </div>
+  
+          <!-- SMS -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">SMS</label>
+            <div class="flex items-center space-x-2">
+              <input type="checkbox" [(ngModel)]="forfait.isUnlimitedSMS" name="isUnlimitedSMS" id="unlimitedSMS"
+                     class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+              <label for="unlimitedSMS" class="text-sm text-gray-700">Illimité</label>
+            </div>
+            <input *ngIf="!forfait.isUnlimitedSMS" type="number" [(ngModel)]="forfait.smsLimit" name="smsLimit" min="0"
+                   class="w-full mt-2 px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Nombre SMS">
+          </div>
+  
+          <!-- MMS -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">MMS</label>
+            <div class="flex items-center space-x-2">
+              <input type="checkbox" [(ngModel)]="forfait.isUnlimitedMMS" name="isUnlimitedMMS" id="unlimitedMMS"
+                     class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+              <label for="unlimitedMMS" class="text-sm text-gray-700">Illimité</label>
+            </div>
+            <input *ngIf="!forfait.isUnlimitedMMS" type="number" [(ngModel)]="forfait.mmsLimit" name="mmsLimit" min="0"
+                   class="w-full mt-2 px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Nombre MMS">
+          </div>
+        </div>
+      </div>
+  
+      <!-- Section TV -->
+      <div class="border-t pt-6">
+        <h3 class="text-lg font-medium text-gray-800 mb-4">📺 TV</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex items-center">
+            <input type="checkbox" [(ngModel)]="forfait.isWithTV" name="isWithTV" id="isWithTV"
+                   class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+            <label for="isWithTV" class="ml-2 block text-sm text-gray-700">Avec TV</label>
+          </div>
+          <div *ngIf="forfait.isWithTV">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre de chaînes</label>
+            <input type="number" [(ngModel)]="forfait.nbChaineTV" name="nbChaineTV" min="0"
+                   class="w-full px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+      </div>
+  
+      <!-- Boutons d'action -->
+      <div class="flex justify-end space-x-4 pt-6 border-t">
+        <button type="button" (click)="goBack()"
+                class="px-4 py-2 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50">
+          Annuler
+        </button>
+        <button type="submit"
+                class="px-4 py-2 bg-blue-600 rounded-lg shadow-sm text-sm font-medium text-white hover:bg-blue-700">
+          Enregistrer les modifications
+        </button>
+      </div>
+    </form>
+  
+    <div *ngIf="isLoading" class="text-center py-8">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
+      <p class="mt-2 text-gray-600">Chargement du forfait...</p>
+    </div>
+  
+    <div *ngIf="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+      <strong class="font-bold">Erreur !</strong>
+      <span class="block sm:inline">{{ errorMessage }}</span>
+      <span class="absolute top-0 bottom-0 right-0 px-4 py-3">
+        <svg class="fill-current h-6 w-6 text-red-500" role="button" (click)="errorMessage = ''" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+          <title>Close</title>
+          <path d="M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z"/>
+        </svg>
+      </span>
+    </div>
+  </div>

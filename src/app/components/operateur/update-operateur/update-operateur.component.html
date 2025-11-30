@@ -1,0 +1,45 @@
+<div class="p-4 max-w-4xl mx-auto">
+  <div *ngIf="isLoading" class="text-center">
+    <span>Chargement...</span>
+  </div>
+
+  <div *ngIf="!isLoading && selectedOperator" class="max-w-xl mx-auto">
+    <h2 class="text-xl font-semibold mb-4">Modifier l'opérateur</h2>
+
+    <form [formGroup]="operatorForm" (ngSubmit)="onSubmit()" class="space-y-4">
+      <div>
+        <label for="operateurName" class="block">Nom de l'opérateur</label>
+        <input id="operateurName" formControlName="operateurName" type="text" class="w-full p-2 border border-gray-300" />
+      </div>
+
+      <div>
+        <label for="logoOperator" class="block">Logo de l'opérateur</label>
+        <input id="logoOperator" formControlName="logoOperator" type="text" class="w-full p-2 border border-gray-300" />
+      </div>
+
+      <div>
+        <label for="urlDuSite" class="block">URL du site</label>
+        <input id="urlDuSite" formControlName="urlDuSite" type="text" class="w-full p-2 border border-gray-300" />
+      </div>
+
+      <div class="flex justify-end space-x-3">
+        <button
+          type="button"
+          (click)="goBack()"
+          class="px-4 py-2 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50">
+          Annuler
+        </button>          
+        <button
+          type="submit"
+          [disabled]="isLoading"
+          class="bg-blue-600 text-white p-2 rounded">
+            Mettre à jour
+        </button>
+      </div>
+    </form>
+
+    <div *ngIf="errorMessage" class="mt-4 text-red-500">
+      {{ errorMessage }}
+    </div>
+  </div>
+</div>

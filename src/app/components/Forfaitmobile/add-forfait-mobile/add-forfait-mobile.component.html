@@ -1,0 +1,271 @@
+<div class="max-w-5xl mx-auto p-6 bg-white rounded-xl shadow-lg">
+  <h2 class="text-3xl font-bold text-gray-800 mb-8">Ajouter un nouveau forfait mobile</h2>
+
+  <form [formGroup]="forfaitForm" (ngSubmit)="onSubmit()" class="space-y-8">
+    <!-- Section Principale -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Colonne Gauche -->
+      <div class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2 after:content-['*'] after:ml-0.5 after:text-red-500">Nom du forfait</label>
+          <input type="text" formControlName="name" 
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2 after:content-['*'] after:ml-0.5 after:text-red-500">Opérateur</label>
+          <select formControlName="operatorId" 
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white">
+            <option value="" class="text-gray-400">Sélectionnez un opérateur</option>
+            <option *ngFor="let operator of operators" [value]="operator.idOperateur" class="text-gray-800">
+              {{ operator.operateurName }}
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2 after:content-['*'] after:ml-0.5 after:text-red-500">Prix de base (€)</label>
+          <input type="number" step="0.01" formControlName="basePrice" 
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+
+        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+          <input type="checkbox" formControlName="isWithPromotion" id="promotion" 
+                 class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+          <label for="promotion" class="text-sm font-medium text-gray-700">Avec promotion</label>
+        </div>
+
+        <div *ngIf="forfaitForm.get('isWithPromotion')?.value" class="space-y-4 pl-5 border-l-2 border-blue-100">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Prix promotionnel (€)</label>
+            <input type="number" step="0.01" formControlName="offerPrice" 
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Durée promotion (mois)</label>
+            <input type="number" formControlName="offerDurationMonths" 
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne Droite -->
+      <div class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2 after:content-['*'] after:ml-0.5 after:text-red-500">Type de réseau</label>
+          <select formControlName="networkType" 
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white">
+            <option *ngFor="let type of networkTypes" [value]="type">{{ type }}</option>
+          </select>
+        </div>
+
+        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+          <input type="checkbox" formControlName="is5G" id="is5G" 
+                 class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+          <label for="is5G" class="text-sm font-medium text-gray-700">Compatibilité 5G</label>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2 after:content-['*'] after:ml-0.5 after:text-red-500">Type de débit</label>
+          <select formControlName="typeDebit" 
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white">
+            <option *ngFor="let debit of typeDebits" [value]="debit">{{ debit }}</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2 after:content-['*'] after:ml-0.5 after:text-red-500">Internet (quantité)</label>
+          <input type="number" formControlName="internet" 
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Prix de la SIM (€)</label>
+          <input type="number" step="0.01" formControlName="simPrice" 
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Communications -->
+    <div class="bg-gray-50 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold text-gray-800 mb-5">Communications</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Appels -->
+        <div class="space-y-3">
+          <div class="flex items-center space-x-3">
+            <input type="checkbox" formControlName="isUnlimitedCalls" id="unlimitedCalls" 
+                   class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+            <label for="unlimitedCalls" class="text-sm font-medium text-gray-700">Appels illimités</label>
+          </div>
+          <div *ngIf="!forfaitForm.get('isUnlimitedCalls')?.value" class="pl-8">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Limite appels (min)</label>
+            <input type="number" formControlName="callLimit" 
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+
+        <!-- SMS -->
+        <div class="space-y-3">
+          <div class="flex items-center space-x-3">
+            <input type="checkbox" formControlName="isUnlimitedSMS" id="unlimitedSMS" 
+                   class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+            <label for="unlimitedSMS" class="text-sm font-medium text-gray-700">SMS illimités</label>
+          </div>
+          <div *ngIf="!forfaitForm.get('isUnlimitedSMS')?.value" class="pl-8">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Limite SMS</label>
+            <input type="number" formControlName="smsLimit" 
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+
+        <!-- MMS -->
+        <div class="space-y-3">
+          <div class="flex items-center space-x-3">
+            <input type="checkbox" formControlName="isUnlimitedMMS" id="unlimitedMMS" 
+                   class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+            <label for="unlimitedMMS" class="text-sm font-medium text-gray-700">MMS illimités</label>
+          </div>
+          <div *ngIf="!forfaitForm.get('isUnlimitedMMS')?.value" class="pl-8">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Limite MMS</label>
+            <input type="number" formControlName="mmsLimit" 
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Options -->
+    <div class="bg-gray-50 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold text-gray-800 mb-5">Options</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- TV -->
+        <div class="space-y-3">
+          <div class="flex items-center space-x-3">
+            <input type="checkbox" formControlName="isWithTV" id="withTV" 
+                   class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+            <label for="withTV" class="text-sm font-medium text-gray-700">Avec TV</label>
+          </div>
+          <div *ngIf="forfaitForm.get('isWithTV')?.value" class="pl-8">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Nombre de chaînes</label>
+            <input type="number" formControlName="nbChaineTV" 
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+
+        <!-- Engagement -->
+        <div class="space-y-3">
+          <div class="flex items-center space-x-3">
+            <input type="checkbox" formControlName="isWithEngagement" id="withEngagement" 
+                   class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+            <label for="withEngagement" class="text-sm font-medium text-gray-700">Avec engagement</label>
+          </div>
+          <div *ngIf="forfaitForm.get('isWithEngagement')?.value" class="pl-8">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Durée (mois)</label>
+            <input type="number" formControlName="engagementDuration" 
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+
+        <!-- Roaming -->
+        <div class="space-y-3">
+          <div class="flex items-center space-x-3">
+            <input type="checkbox" formControlName="isRoamingIncluded" id="roamingIncluded" 
+                   class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+            <label for="roamingIncluded" class="text-sm font-medium text-gray-700">Roaming inclus</label>
+          </div>
+          <div *ngIf="forfaitForm.get('isRoamingIncluded')?.value" class="pl-8">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Data roaming (Mo)</label>
+            <input type="number" formControlName="roamingData" 
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Zones de roaming -->
+    <div *ngIf="forfaitForm.get('isRoamingIncluded')?.value" class="bg-gray-50 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold text-gray-800 mb-5">Zones de roaming</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+        <div *ngFor="let region of roamingRegions" class="flex items-center">
+          <input type="checkbox" 
+                 [id]="'region_' + region" 
+                 [checked]="selectedRoamingRegions.includes(region)"
+                 (change)="toggleRoamingRegion(region)"
+                 class="h-4 w-4 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+          <label [for]="'region_' + region" class="ml-3 text-sm text-gray-700">{{ region }}</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Types de forfait -->
+    <div class="bg-gray-50 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold text-gray-800 mb-5">Types de forfait</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        <div *ngFor="let type of typesForfait" class="flex items-center">
+          <input type="checkbox" 
+                 [id]="'type_' + type.id"
+                 (change)="toggleTypeForfait(type.id)"
+                 [checked]="selectedTypesForfait.includes(type.id)"
+                 class="h-4 w-4 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+          <label [for]="'type_' + type.id" class="ml-3 text-sm text-gray-700">{{ type.name }}</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Autres options -->
+    <div class="bg-gray-50 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold text-gray-800 mb-5">Autres options</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="flex items-center">
+          <input type="checkbox" formControlName="isBlockable" id="blockable" 
+                 class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+          <label for="blockable" class="ml-3 text-sm font-medium text-gray-700">Blocable</label>
+        </div>
+
+        <div class="flex items-center">
+          <input type="checkbox" formControlName="multiSimOption" id="multiSim" 
+                 class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+          <label for="multiSim" class="ml-3 text-sm font-medium text-gray-700">Option Multi-SIM</label>
+        </div>
+
+        <div class="flex items-center">
+          <input type="checkbox" formControlName="visibility" id="visibility" 
+                 class="h-5 w-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+          <label for="visibility" class="ml-3 text-sm font-medium text-gray-700">Visible</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Description -->
+    <div class="bg-gray-50 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold text-gray-800 mb-5">Description</h3>
+      <div class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Résumé</label>
+          <textarea formControlName="summary" rows="3" 
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Lien de l'offre</label>
+          <input type="url" formControlName="linkOffer" 
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="flex justify-end space-x-4 pt-4">
+      <button type="button" 
+              (click)="router.navigate(['/ForfaitMobile'])" 
+              class="px-6 py-2.5 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 transition-all">
+        Annuler
+      </button>
+      <button type="submit" 
+              [disabled]="!forfaitForm.valid"
+              class="px-8 py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-70 disabled:cursor-not-allowed transition-all">
+        Enregistrer
+      </button>
+    </div>
+  </form>
+</div>

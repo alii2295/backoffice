@@ -1,0 +1,94 @@
+<div class="p-6 max-w-7xl mx-auto">
+  <!-- Barre de recherche + bouton Ajouter -->
+  <div class="flex justify-between items-center mb-6">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      placeholder="Rechercher un opérateur..."
+      class="px-4 py-2 w-80 border rounded-md shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+    />
+    <button
+      class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg shadow transition duration-200"
+      (click)="goToAddOperator()"
+    >
+      ➕ Ajouter un Opérateur
+    </button>
+  </div>
+
+  <!-- Tableau -->
+  <div class="overflow-x-auto shadow-md rounded-lg">
+    <table class="min-w-full border border-gray-200 text-sm text-left">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-3">Nom</th>
+          <th class="p-3">Logo</th>
+          <th class="p-3">Site Web</th>
+          <th class="p-3">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let operator of paginatedOperators()" class="border-b hover:bg-gray-50">
+          <td class="p-3 font-medium">{{ operator.operateurName }}</td>
+          <td class="p-3">
+            <img [src]="operator.sanitizedLogo" alt="Logo" class="w-12 h-12 object-contain" />
+          </td>
+          <td class="p-3">
+            <div class="flex items-center">
+              <a 
+                [href]="operator.urlDuSite" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="flex items-center text-blue-600 hover:text-blue-800 transition-colors duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                </svg>
+                <span class="truncate max-w-xs">{{ getDomainFromUrl(operator.urlDuSite) }}</span>
+              </a>
+              <button 
+                (click)="copyToClipboard(operator.urlDuSite)"
+                class="ml-2 text-gray-500 hover:text-gray-700 transition-colors duration-200"
+                title="Copier le lien"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+              </button>
+            </div>
+          </td>
+          <td class="p-3 flex space-x-2">
+            <button (click)="modifierOperator(operator)" class="text-blue-600 hover:text-blue-800 transition-colors duration-200">✏️</button>
+            <button (click)="supprimerOperator(operator)" class="text-red-600 hover:text-red-800 transition-colors duration-200">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex justify-between items-center mt-6 px-2">
+    <button
+      (click)="previousPage()"
+      [disabled]="currentPage === 1"
+      class="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-full shadow hover:bg-gray-100 disabled:opacity-50 transition-colors duration-200"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      <span>Précédent</span>
+    </button>
+
+    <span class="text-sm font-semibold text-gray-600">Page {{ currentPage }} / {{ totalPages }}</span>
+
+    <button
+      (click)="nextPage()"
+      [disabled]="currentPage === totalPages"
+      class="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-full shadow hover:bg-gray-100 disabled:opacity-50 transition-colors duration-200"
+    >
+      <span>Suivant</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+</div>

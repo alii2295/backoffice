@@ -1,0 +1,102 @@
+<div class="max-w-5xl mx-auto p-8 bg-white shadow-lg rounded-lg mt-6">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">🛠️ Modifier le Forfait Internet</h2>
+
+  <form (ngSubmit)="onSubmit()" *ngIf="forfait" class="space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Nom</label>
+        <input type="text" [(ngModel)]="forfait.name" name="name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">nom Opérateur</label>
+        <input type="text" [(ngModel)]="forfait.operateurName" name="operateurName" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Type de Forfait</label>
+        <select multiple [(ngModel)]="forfait.typesForfait" name="typeForfait" class="...">
+          <option *ngFor="let type of typeForfait" [ngValue]="type">
+            {{ type.name }}
+          </option>
+        </select>
+        
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Prix de base (€)</label>
+        <input type="number" [(ngModel)]="forfait.basePrice" name="basePrice" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" />
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <input type="checkbox" [(ngModel)]="forfait.isWithPromotion" name="isWithPromotion" class="h-4 w-4 text-blue-600 border-gray-300 rounded" />
+        <label class="text-sm font-medium text-gray-700">Promotion ?</label>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Prix promotion (€)</label>
+        <input type="number" [(ngModel)]="forfait.offerPrice" name="offerPrice" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Durée promo (mois)</label>
+        <input type="number" [(ngModel)]="forfait.offerDurationMonths" name="offerDurationMonths" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Technologies</label>
+        <select multiple [(ngModel)]="forfait.technologies" name="technologies" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2">
+          <option *ngFor="let tech of technologies" [value]="tech">{{ tech }}</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Type de débit</label>
+        <select [(ngModel)]="forfait.typeDebit" name="typeDebit" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2">
+          <option *ngFor="let debit of typeDebits" [value]="debit">{{ debit }}</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Débit Download (Mbps)</label>
+        <input type="number" [(ngModel)]="forfait.debitDownload" name="debitDownload" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Débit Upload (Mbps)</label>
+        <input type="number" [(ngModel)]="forfait.debitUpload" name="debitUpload" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" />
+      </div>
+
+      <!-- More fields omitted for brevity -->
+
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium text-gray-700">Lien vers l'offre</label>
+        <input type="text" [(ngModel)]="forfait.linkOffer" name="linkOffer" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" />
+      </div>
+
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium text-gray-700">Résumé</label>
+        <textarea [(ngModel)]="forfait.summary" name="summary" rows="3" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2"></textarea>
+      </div>
+
+     <!-- <div class="flex items-center space-x-2 md:col-span-2">
+        <input type="checkbox" [(ngModel)]="forfait.isActive" name="isActive" class="h-4 w-4 text-blue-600 border-gray-300 rounded" />
+        <label class="text-sm font-medium text-gray-700">Activer ce forfait ?</label>
+      </div>-->
+
+    </div>
+
+    <div class="flex justify-end space-x-4">
+      <button type="button" (click)="goBack()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300">Annuler</button>
+      <button type="submit" [disabled]="isLoading" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+        {{ isLoading ? 'Chargement...' : 'Mettre à jour' }}
+      </button>
+    </div>
+
+    <div *ngIf="errorMessage" class="mt-4 text-red-600">{{ errorMessage }}</div>
+  </form>
+
+  <div *ngIf="isLoading" class="absolute inset-0 bg-gray-500 bg-opacity-50 flex items-center justify-center">
+    <div class="w-16 h-16 border-4 border-t-4 border-blue-500 rounded-full animate-spin"></div>
+  </div>
+</div>
